@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Stock Manager - Stock Manager</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="app-header">
+        <div class="logo">📦 Smart Stock Manager – Stock Manager</div>
+        <div class="header-right">
+            <span>Role: Stock Manager</span>
+            <a href="login.html">Logout</a>
+        </div>
+    </header>
+
+    <div class="layout">
+        <nav class="sidebar">
+            <ul>
+                <li class="nav-item active" data-section="stock-manager-dashboard">🏠 Dashboard</li>
+                <li class="nav-item" data-section="stock-manager-browse">🔍 Browse Components</li>
+                <li class="nav-item" data-section="stock-manager-requests">📨 My Requests</li>
+            </ul>
+        </nav>
+
+        <main class="content">
+            <!-- Dashboard -->
+            <section id="stock-manager-dashboard" class="section visible">
+                <h2>Welcome Stock Operator</h2>
+                <p style="font-size: 0.9rem; margin-top: 4px;">
+                    As a stock manager, you can browse components, check availability, and raise stock requests.
+                </p>
+                <div class="cards">
+                    <div class="card">
+                        <h3>Requests Raised</h3>
+                        <p>3</p>
+                    </div>
+                    <div class="card">
+                        <h3>Approved</h3>
+                        <p>2</p>
+                    </div>
+                    <div class="card">
+                        <h3>Pending</h3>
+                        <p>1</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Browse Components -->
+            <section id="stock-manager-browse" class="section">
+                <h2>Browse Components</h2>
+
+                <input type="text" class="input-field" placeholder="Search components..."
+                       data-target-table="stock-manager-components-tbody">
+
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Part No</th>
+                            <th>Category</th>
+                            <th>Available</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="stock-manager-components-tbody">
+                        <tr>
+                            <td>10k Resistor</td>
+                            <td>RES-10K-01</td>
+                            <td>Resistor</td>
+                            <td>250</td>
+                            <td><span class="status active">Available</span></td>
+                            <td><button class="btn-outline">Request</button></td>
+                        </tr>
+                        <tr>
+                            <td>Op-Amp 741</td>
+                            <td>IC-OP-741</td>
+                            <td>IC</td>
+                            <td>0</td>
+                            <td><span class="status discontinued">Discontinued</span></td>
+                            <td><button class="btn-outline">View Alternatives</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- My Requests -->
+            <section id="stock-manager-requests" class="section">
+                <h2>My Stock Requests</h2>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Request ID</th>
+                            <th>Component</th>
+                            <th>Quantity</th>
+                            <th>Status</th>
+                            <th>Remarks</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>REQ-101</td>
+                            <td>10k Resistor</td>
+                            <td>50</td>
+                            <td><span class="status completed">Approved</span></td>
+                            <td>Pickup from store</td>
+                        </tr>
+                        <tr>
+                            <td>REQ-102</td>
+                            <td>Op-Amp 741</td>
+                            <td>10</td>
+                            <td><span class="status pending">Pending</span></td>
+                            <td>Checking alternatives</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

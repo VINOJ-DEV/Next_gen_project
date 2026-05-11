@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Stock Manager - Login</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="login-page-body">
+
+    <div class="login-card">
+        <div class="login-title">Smart Stock Manager</div>
+        <div class="login-subtitle">Login to continue</div>
+
+        <form id="login-form">
+            <div class="form-group">
+                <label for="email">Email / Username</label>
+                <input type="text" id="email" class="input-field" placeholder="admin@example.com" required>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" class="input-field" placeholder="••••••••" required>
+            </div>
+
+            <div class="form-group">
+                <label for="role">Login as</label>
+                <select id="role" class="select-field" required>
+                    <option value="admin">Admin</option>
+                    <option value="seller">Seller</option>
+                    <option value="stock_manager">Stock Manager</option>
+                </select>
+            </div>
+
+            <button type="submit" class="btn-primary" id="login-btn" style="width: 100%; margin-top: 12px;">Login</button>
+        </form>
+
+        <div class="role-hint">
+            <!-- (Demo only: role decides which dashboard opens. Django will handle real login later.) -->
+        </div>
+    </div>
+
+    <script>
+        // Handle login form submission
+        document.getElementById("login-form").addEventListener("submit", function (event) {
+            event.preventDefault(); // Prevent default form submission
+            const role = document.getElementById("role").value;
+
+            // Redirect based on role
+            if (role === "admin") {
+                window.location.href = "admin_dashboard.html";
+            } else if (role === "seller") {
+                window.location.href = "seller_dashboard.html";
+            } else if (role === "stock_manager") {
+                window.location.href = "user_dashboard.html";
+            }
+        });
+    </script>
+</body>
+</html>

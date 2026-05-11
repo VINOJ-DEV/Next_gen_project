@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Stock Manager - Seller</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="app-header">
+        <div class="logo">📦 Smart Stock Manager – Seller</div>
+        <div class="header-right">
+            <span>Role: Seller</span>
+            <a href="login.html">Logout</a>
+        </div>
+    </header>
+
+    <div class="layout">
+        <nav class="sidebar">
+            <ul>
+                <li class="nav-item active" data-section="seller-dashboard">🏠 Dashboard</li>
+                <li class="nav-item" data-section="seller-inventory">📦 My Inventory</li>
+                <li class="nav-item" data-section="seller-orders">📑 Orders from Admin</li>
+            </ul>
+        </nav>
+
+        <main class="content">
+            <!-- Dashboard -->
+            <section id="seller-dashboard" class="section visible">
+                <h2>Seller Dashboard</h2>
+                <div class="cards">
+                    <div class="card">
+                        <h3>Total Items Listed</h3>
+                        <p>120</p>
+                    </div>
+                    <div class="card">
+                        <h3>Pending Orders</h3>
+                        <p>4</p>
+                    </div>
+                    <div class="card">
+                        <h3>Completed Orders</h3>
+                        <p>32</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- My Inventory -->
+            <section id="seller-inventory" class="section">
+                <div class="section-header">
+                    <h2>My Inventory</h2>
+                    <button class="btn-primary">+ Add Item</button>
+                </div>
+
+                <input type="text" class="input-field" placeholder="Search my items..."
+                       data-target-table="seller-inventory-tbody">
+
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Item</th>
+                            <th>Part No</th>
+                            <th>Available Qty</th>
+                            <th>Price / Unit</th>
+                        </tr>
+                    </thead>
+                    <tbody id="seller-inventory-tbody">
+                        <tr>
+                            <td>10k Resistor</td>
+                            <td>RES-10K-01</td>
+                            <td>500</td>
+                            <td>₹2.00</td>
+                        </tr>
+                        <tr>
+                            <td>Op-Amp 741</td>
+                            <td>IC-OP-741</td>
+                            <td>80</td>
+                            <td>₹25.00</td>
+                        </tr>
+                        <tr>
+                            <td>Temp Sensor</td>
+                            <td>SEN-TMP-09</td>
+                            <td>60</td>
+                            <td>₹120.00</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Orders from Admin -->
+            <section id="seller-orders" class="section">
+                <h2>Orders from Admin</h2>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Component</th>
+                            <th>Quantity</th>
+                            <th>Status</th>
+                            <th>Requested Date</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>PO-1001</td>
+                            <td>10k Resistor</td>
+                            <td>200</td>
+                            <td><span class="status pending">Pending</span></td>
+                            <td>2025-11-18</td>
+                        </tr>
+                        <tr>
+                            <td>PO-0993</td>
+                            <td>Op-Amp 741</td>
+                            <td>50</td>
+                            <td><span class="status completed">Completed</span></td>
+                            <td>2025-11-10</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

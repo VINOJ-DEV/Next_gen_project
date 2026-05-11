@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Stock Manager - Admin</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- HEADER -->
+    <header class="app-header">
+        <div class="logo">📦 Smart Stock Manager – Admin</div>
+        <div class="header-right">
+            <span>Role: Admin</span>
+            <a href="login.html">Logout</a>
+        </div>
+    </header>
+
+    <div class="layout">
+        <!-- SIDEBAR -->
+        <nav class="sidebar">
+            <ul>
+                <li class="nav-item active" data-section="admin-dashboard">🏠 Dashboard</li>
+                <li class="nav-item" data-section="admin-components">🧩 Components</li>
+                <li class="nav-item" data-section="admin-orders">📦 Orders</li>
+                <li class="nav-item" data-section="admin-users">👥 Users</li>
+                <li class="nav-item" data-section="admin-reports">📊 Reports</li>
+            </ul>
+        </nav>
+
+        <!-- CONTENT -->
+        <main class="content">
+            <!-- Dashboard -->
+            <section id="admin-dashboard" class="section visible">
+                <h2>Overview</h2>
+                <div class="cards">
+                    <div class="card">
+                        <h3>Total Components</h3>
+                        <p>1248</p>
+                    </div>
+                    <div class="card">
+                        <h3>Low Stock</h3>
+                        <p>18</p>
+                    </div>
+                    <div class="card">
+                        <h3>Discontinued</h3>
+                        <p>5</p>
+                    </div>
+                    <div class="card">
+                        <h3>Total Sellers</h3>
+                        <p>6</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Components -->
+            <section id="admin-components" class="section">
+                <div class="section-header">
+                    <h2>Manage Components</h2>
+                    <button class="btn-primary">+ Add Component</button>
+                </div>
+
+                <input type="text" class="input-field" placeholder="Search components..."
+                       data-target-table="admin-components-tbody">
+
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Part No</th>
+                            <th>Category</th>
+                            <th>Stock</th>
+                            <th>Status</th>
+                            <th>Recommended Alternatives</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-components-tbody">
+                        <tr>
+                            <td>10k Resistor</td>
+                            <td>RES-10K-01</td>
+                            <td>Resistor</td>
+                            <td>250</td>
+                            <td><span class="status active">Active</span></td>
+                            <td>-</td>
+                        </tr>
+                        <tr>
+                            <td>Op-Amp 741</td>
+                            <td>IC-OP-741</td>
+                            <td>IC</td>
+                            <td>0</td>
+                            <td><span class="status discontinued">Discontinued</span></td>
+                            <td>IC-OP-748, IC-OP-358</td>
+                        </tr>
+                        <tr>
+                            <td>Temperature Sensor</td>
+                            <td>SEN-TMP-09</td>
+                            <td>Sensor</td>
+                            <td>5</td>
+                            <td><span class="status low">Low Stock</span></td>
+                            <td>SEN-TMP-10</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Orders -->
+            <section id="admin-orders" class="section">
+                <div class="section-header">
+                    <h2>Orders Overview</h2>
+                    <button class="btn-primary">+ Create Purchase Order</button>
+                </div>
+
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Seller</th>
+                            <th>Items</th>
+                            <th>Status</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>PO-1001</td>
+                            <td>ABC Components</td>
+                            <td>15</td>
+                            <td><span class="status pending">Pending</span></td>
+                            <td>2025-11-18</td>
+                        </tr>
+                        <tr>
+                            <td>PO-0993</td>
+                            <td>XYZ Traders</td>
+                            <td>8</td>
+                            <td><span class="status completed">Completed</span></td>
+                            <td>2025-11-10</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Users -->
+            <section id="admin-users" class="section">
+                <div class="section-header">
+                    <h2>Manage Users</h2>
+                    <button class="btn-primary">+ Add User</button>
+                </div>
+
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Role</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Vinoj</td>
+                            <td>vinoj@example.com</td>
+                            <td>Admin</td>
+                            <td><span class="status active">Active</span></td>
+                        </tr>
+                        <tr>
+                            <td>Seller One</td>
+                            <td>seller1@example.com</td>
+                            <td>Seller</td>
+                            <td><span class="status active">Active</span></td>
+                        </tr>
+                        <tr>
+                            <td>Staff User</td>
+                            <td>staff@example.com</td>
+                            <td>Stock Manager</td>
+                            <td><span class="status active">Active</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Reports -->
+            <section id="admin-reports" class="section">
+                <h2>Reports & Analytics</h2>
+                <p style="font-size: 0.9rem; margin-top: 6px;">
+                    Here admin can view stock movement, low stock trends, discontinued items history, and seller performance.
+                    (In project demo, you can keep sample charts or tables.)
+                </p>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
